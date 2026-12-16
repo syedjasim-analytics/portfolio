@@ -15,7 +15,7 @@ test('single CV document uses Data & AI Automation Specialist and all extracted 
   const cv = buildInitialCvDocument();
   assert.equal(cv.fullName, 'MUHAMMAD JASIM ALI');
   assert.equal(cv.roleTitle, 'DATA & AI AUTOMATION SPECIALIST');
-  assert.equal(cv.contact.portfolioUrl, 'https://syedjasim-analytics.github.io');
+  assert.equal(cv.contact.portfolioUrl, 'https://syedjasim-analytics.github.io/portfolio/');
   assert.equal(cv.contact.linkedinUrl, 'https://www.linkedin.com/in/syed-jasim-ali/');
   assert.equal(cv.contact.githubUrl, 'https://github.com/syedjasim-analytics');
 

@@ -225,16 +225,16 @@ export default function App() {
               {/* Compact Editorial Author Lockup */}
               <div className="flex items-center gap-3.5">
                 {!portraitFailed ? (
-                  <div className="w-14 h-14 rounded-full overflow-hidden ring-1 ring-teal-300/35 bg-slate-800 shrink-0">
+                  <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-teal-300/40 bg-slate-800 shrink-0">
                     <img
                       src={PORTFOLIO_PROFILE.portraitUrl}
                       alt="Muhammad Jasim Ali"
                       onError={() => setPortraitFailed(true)}
-                      className="w-full h-full object-cover object-top scale-[1.12] saturate-[0.35] contrast-[1.06] hover:saturate-100 transition-all duration-300"
+                      className="w-full h-full object-cover object-[50%_15%] scale-[1.15] contrast-[1.03] saturate-[0.92] hover:saturate-100 transition-all duration-300"
                     />
                   </div>
                 ) : (
-                  <div className="w-14 h-14 rounded-full bg-slate-800 ring-1 ring-teal-300/35 flex items-center justify-center font-display font-bold text-teal-300 shrink-0">
+                  <div className="w-16 h-16 rounded-full bg-slate-800 ring-2 ring-teal-300/40 flex items-center justify-center font-display font-bold text-teal-300 shrink-0">
                     MJA
                   </div>
                 )}

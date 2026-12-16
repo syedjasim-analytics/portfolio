@@ -40,13 +40,13 @@ export const PORTFOLIO_PROFILE = {
   ],
   heroLead:
     'I bridge Business Intelligence and Generative AI—building multi-model LLM API integrations, custom website customer support chatbots, automated workflows, and executive Power BI dashboards.',
-  portraitUrl: './images/jasim-portrait.png',
+  portraitUrl: './assets/aistudio/jasim-ali-dslr-studio-suit_b2e27848.png',
   email: 'syedjasim101@gmail.com',
   phone: '+92 331 2007824',
   phoneHref: 'tel:+923312007824',
   linkedinUrl: 'https://www.linkedin.com/in/syed-jasim-ali/',
   githubUrl: 'https://github.com/syedjasim-analytics',
-  portfolioUrl: 'https://syedjasim-analytics.github.io',
+  portfolioUrl: 'https://syedjasim-analytics.github.io/portfolio/',
   sharedAppUrl:
     'https://ais-pre-kseh5c2t2duhosafx66emb-265411143855.asia-east1.run.app',
   location: 'Karachi, Pakistan',
@@ -132,7 +132,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     linkLabel: 'Explore on GitHub',
     linkUrl: 'https://github.com/syedjasim-analytics',
-    imageUrl: './src/assets/images/project_teal_chatbot_1797403899285.jpg',
+    imageUrl: './images/project_teal_chatbot_1797403899285.jpg',
   },
   {
     id: 'ai-automation-suite',
@@ -150,7 +150,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     linkLabel: 'Explore on GitHub',
     linkUrl: 'https://github.com/syedjasim-analytics',
-    imageUrl: './src/assets/images/project_teal_automation_1797403900539.jpg',
+    imageUrl: './images/project_teal_automation_1797403900539.jpg',
   },
   {
     id: 'honda-bi',
@@ -169,7 +169,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     linkLabel: 'View Live Dashboard',
     linkUrl:
       'https://app.powerbi.com/view?r=eyJrIjoiZmU3NTZjYzEtMzE0NS00Y2Q1LTg0MWEtOGQxYTYzM2UxZjZjIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
-    imageUrl: './src/assets/images/project_teal_automotive_1797403903698.jpg',
+    imageUrl: './images/project_teal_automotive_1797403903698.jpg',
   },
   {
     id: 'hospital-er',
@@ -188,7 +188,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     linkLabel: 'View Live Dashboard',
     linkUrl:
       'https://app.powerbi.com/view?r=eyJrIjoiOWU3MjdlNmYtZDNlZC00Mzc0LWFlOWUtMTAwY2FjODgwYzUwIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
-    imageUrl: './src/assets/images/project_teal_healthcare_1797403903702.jpg',
+    imageUrl: './images/project_teal_healthcare_1797403903702.jpg',
   },
   {
     id: 'aqi-dashboard',

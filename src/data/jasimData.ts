@@ -8,7 +8,7 @@ export const BASE_CONTACT = {
   phone: '+92 331 2007824',
   email: 'syedjasim101@gmail.com',
   portfolioLabel: 'Portfolio',
-  portfolioUrl: 'https://syedjasim-analytics.github.io',
+  portfolioUrl: 'https://syedjasim-analytics.github.io/portfolio/',
   linkedinLabel: 'LinkedIn',
   linkedinUrl: 'https://www.linkedin.com/in/syed-jasim-ali/',
   githubLabel: 'GitHub',
@@ -91,7 +91,7 @@ export function buildInitialCvDocument(): CvDocument {
         description:
           'Custom website customer support chatbot with direct multi-LLM API integration, structured prompt routing, context retention, and automated query resolution',
         linkLabel: 'View Portfolio',
-        linkUrl: 'https://syedjasim-analytics.github.io',
+        linkUrl: 'https://syedjasim-analytics.github.io/portfolio/',
         visible: true,
       },
       {
@@ -180,7 +180,7 @@ export function buildInitialCvDocument(): CvDocument {
       },
     ],
     moreWorkText:
-      'More projects, dashboards, and AI automation scripts are available on my Portfolio (syedjasim-analytics.github.io) and GitHub: github.com/syedjasim-analytics',
+      'More projects, dashboards, and AI automation scripts are available on my Portfolio (syedjasim-analytics.github.io/portfolio/) and GitHub: github.com/syedjasim-analytics',
     moreWorkUrl: 'https://github.com/syedjasim-analytics',
   };
 }
@@ -211,7 +211,7 @@ What I Build & Deliver:
 Core Stack: Python · SQL · Power BI (DAX) · OpenAI / Claude / Gemini APIs · OpenCode · Antigravity · Advanced Excel · ETL & Power Query
 
 Explore my work:
-• Portfolio: https://syedjasim-analytics.github.io
+• Portfolio: https://syedjasim-analytics.github.io/portfolio/
 • GitHub: https://github.com/syedjasim-analytics
 • Email: syedjasim101@gmail.com
 
@@ -220,7 +220,7 @@ Open to full-time, contract, and remote opportunities in Data & AI Automation, B
   bannerSubtitle:
     'LLM APIs · Custom Support Chatbots · Automated Workflows · Power BI & SQL',
   featuredTips: [
-    'Pin your Portfolio website (https://syedjasim-analytics.github.io) as your top Featured link.',
+    'Pin your Portfolio website (https://syedjasim-analytics.github.io/portfolio/) as your top Featured link.',
     'Pin your Multi-Model Customer Support Website Chatbot or Social Media Automation workflow demo.',
     'Pin your live Power BI Dashboards (AQI Index, Hospital ER, Honda Two-Wheeler) in Featured.',
   ],
