@@ -1,0 +1,6 @@
+{
+  "name": "Jasim CV Studio — AI & Data Resume Builder",
+  "description": "ATS-optimized 1-page CV builder, vector PDF exporter, and LinkedIn profile optimizer for Muhammad Jasim Ali combining Data Analytics and Generative AI Automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
