@@ -132,7 +132,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Direct API routing across Fast FAQ, Deep Technical Reasoning, and Strict Escalation profiles.',
     ],
     linkLabel: 'Explore on GitHub',
-    linkUrl: 'https://github.com/syedjasim-analytics',
+    linkUrl: 'https://github.com/syedjasim-analytics/-multimodel-support-chatbo',
     imageUrl: './images/project_teal_chatbot_1797403899285.jpg',
     hasLiveDemo: true,
   },
@@ -151,7 +151,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Modular Python scripts designed to adapt across CRM, Sheets, and messaging touchpoints.',
     ],
     linkLabel: 'Explore on GitHub',
-    linkUrl: 'https://github.com/syedjasim-analytics',
+    linkUrl: 'https://github.com/syedjasim-analytics/social-reporting-automation-suite',
     imageUrl: './images/project_teal_automation_1797403900539.jpg',
   },
   {

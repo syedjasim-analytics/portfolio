@@ -101,7 +101,7 @@ export function buildInitialCvDocument(): CvDocument {
         description:
           'Automated workflows handling social media comment/DM reply management and scheduled daily KPI reporting pipelines with code-driven scripts',
         linkLabel: 'View on GitHub',
-        linkUrl: 'https://github.com/syedjasim-analytics',
+        linkUrl: 'https://github.com/syedjasim-analytics/social-reporting-automation-suite',
         visible: true,
       },
       {
