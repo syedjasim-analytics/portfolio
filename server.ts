@@ -68,6 +68,33 @@ const SUPPORT_RESPONSE_SCHEMA = {
   ],
 } as const;
 
+const OUTREACH_DRAFT_SCHEMA = {
+  type: 'object',
+  properties: {
+    connectionNote: {
+      type: 'string',
+      description: 'LinkedIn invite note strictly under 285 characters with a human hook and zero pitch.',
+    },
+    openerDm: {
+      type: 'string',
+      description: 'Warm, peer-level first DM (40-58 words) asking one specific industry advice question with zero visa or relocation ask.',
+    },
+    nudgeDm: {
+      type: 'string',
+      description: 'Low-pressure Day-4 bump DM (under 35 words) for contacts who left Message 1 on Seen.',
+    },
+    pathwayDm: {
+      type: 'string',
+      description: 'Stage-3 follow-up (50-70 words) to send only after a warm reply, asking realistic NYC or Scotland market entry guidance.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One concise sentence explaining why this phrasing raises reply probability.',
+    },
+  },
+  required: ['connectionNote', 'openerDm', 'nudgeDm', 'pathwayDm', 'rationale'],
+} as const;
+
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
@@ -349,6 +376,121 @@ async function startServer() {
         'Upstream Gemini API request failed. Please check Settings > Secrets.';
       console.error('[api/support-chat] error:', status, msg);
       res.status(status).json({ error: msg });
+    }
+  });
+
+  app.post('/api/outreach-draft', async (req, res) => {
+    const body = req.body ?? {};
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const role = typeof body.role === 'string' ? body.role.trim() : '';
+    const company = typeof body.company === 'string' ? body.company.trim() : '';
+    const region = body.region === 'Scotland' ? 'Scotland' : 'NYC';
+    const personaType =
+      body.personaType === 'agency-lead' || body.personaType === 'local-peer'
+        ? body.personaType
+        : 'startup-founder';
+    const hook = typeof body.hook === 'string' ? body.hook.trim() : '';
+    const seenDraft = typeof body.seenDraft === 'string' ? body.seenDraft.trim() : '';
+
+    if (!name && !hook && !seenDraft) {
+      res.status(400).json({ error: 'Provide contact context or a draft message to polish.' });
+      return;
+    }
+
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        code: 'MISSING_API_KEY',
+        error: 'Gemini key is not set; using zero-token local template.',
+      });
+      return;
+    }
+
+    try {
+      const compactPrompt = [
+        `Target: ${name || 'Contact'} | ${role || 'Specialist'} @ ${company || region}`,
+        `Region: ${region} | Persona: ${personaType}`,
+        hook ? `Hook: ${hook.slice(0, 180)}` : '',
+        seenDraft ? `Previous Seen DM to improve: ${seenDraft.slice(0, 260)}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const candidates: Array<'gemini-3.5-flash-lite' | 'gemini-4-hydrogen'> = [
+        'gemini-3.5-flash-lite',
+        'gemini-4-hydrogen',
+      ].filter((m): m is 'gemini-3.5-flash-lite' | 'gemini-4-hydrogen' => !isModelCoolingDown(m));
+      const modelsToTry =
+        candidates.length > 0 ? candidates : (['gemini-3.5-flash-lite'] as const);
+
+      let interaction: Awaited<ReturnType<typeof ai.interactions.create>> | null = null;
+      let lastErr: unknown = null;
+
+      for (const candidateModel of modelsToTry) {
+        try {
+          interaction = await withTimeout(
+            ai.interactions.create({
+              model: candidateModel,
+              input: compactPrompt,
+              system_instruction:
+                'Rewrite LinkedIn outreach for Muhammad Jasim Ali (Data & AI Automation Specialist: Power BI, Python, LLM APIs). Rules: zero "Hi sir/dear", no job begging, openerDm under 58 words with 1 easy industry question and zero visa/relocation ask; pathwayDm asks NYC/Scotland market entry advice warmly after reply; connectionNote <= 285 chars.',
+              generation_config: { thinking_level: 'low' },
+              store: false,
+              response_format: {
+                type: 'text',
+                mime_type: 'application/json',
+                schema: OUTREACH_DRAFT_SCHEMA,
+              },
+            }),
+            10000,
+            candidateModel
+          );
+          break;
+        } catch (err: unknown) {
+          lastErr = err;
+          const status = (err as { status?: number })?.status;
+          if (status === 429) {
+            markModelCooldown(candidateModel, 15 * 60 * 1000);
+            continue;
+          }
+          if (status === 503 || status === 504 || status === 408) {
+            continue;
+          }
+          throw err;
+        }
+      }
+
+      if (!interaction?.output_text) {
+        throw lastErr || new Error('Compact Gemini polish unavailable; kept zero-token draft.');
+      }
+
+      const cleaned = interaction.output_text
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```\s*$/i, '')
+        .trim();
+      const parsed = JSON.parse(cleaned);
+      const rawNote = String(parsed.connectionNote || '').replace(/\s+/g, ' ').trim();
+      const connectionNote =
+        rawNote.length <= 300 ? rawNote : `${rawNote.slice(0, 297).trimEnd()}...`;
+
+      res.json({
+        connectionNote,
+        openerDm: String(parsed.openerDm || ''),
+        nudgeDm: String(parsed.nudgeDm || ''),
+        pathwayDm: String(parsed.pathwayDm || ''),
+        rationale: String(parsed.rationale || 'Polished for concise peer-level reply flow.'),
+        source: 'compact-gemini',
+      });
+    } catch (err: unknown) {
+      const errorObj = err as { status?: number; message?: string };
+      const status =
+        typeof errorObj?.status === 'number' && errorObj.status >= 400
+          ? errorObj.status
+          : 500;
+      res.status(status).json({
+        error: errorObj?.message || 'Compact Gemini polish unavailable.',
+      });
     }
   });
 

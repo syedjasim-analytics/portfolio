@@ -14,6 +14,7 @@ import {
   Send,
 } from 'lucide-react';
 import { CvModalDrawer } from './components/CvModalDrawer';
+import { OutreachStudio } from './components/OutreachStudio';
 import { PortfolioProjectCard } from './components/PortfolioProjectCard';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { SupportChatbotModal } from './components/SupportChatbotModal';
@@ -60,6 +61,10 @@ export default function App() {
   const [chatbotDemoOpen, setChatbotDemoOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('demo') === 'chatbot';
+  });
+  const [outreachStudioOpen, setOutreachStudioOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('studio') === 'outreach';
   });
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [cvPortfolioUrl, setCvPortfolioUrl] = useState(
@@ -156,6 +161,19 @@ export default function App() {
     );
     window.location.href = mailtoUrl;
   };
+
+  const handleExitOutreachStudio = () => {
+    setOutreachStudioOpen(false);
+    if (typeof window !== 'undefined') {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete('studio');
+      window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}`);
+    }
+  };
+
+  if (outreachStudioOpen) {
+    return <OutreachStudio onExit={handleExitOutreachStudio} />;
+  }
 
   return (
     <div
