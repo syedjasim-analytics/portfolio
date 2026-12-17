@@ -103,7 +103,7 @@ test('applyPortfolioUrlToCv syncs portfolio URL across CV header, chatbot projec
   const chatbot = updated.projects.find((p) => p.id === 'support-chatbot');
   assert.equal(
     chatbot?.linkUrl,
-    'https://ais-pre-kseh5c2t2duhosafx66emb-265411143855.asia-east1.run.app'
+    'https://ais-pre-kseh5c2t2duhosafx66emb-265411143855.asia-east1.run.app/?demo=chatbot'
   );
   assert.ok(
     updated.moreWorkText.includes(

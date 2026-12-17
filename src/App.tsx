@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  Bot,
   Check,
   Copy,
   Download,
@@ -15,6 +16,7 @@ import {
 import { CvModalDrawer } from './components/CvModalDrawer';
 import { PortfolioProjectCard } from './components/PortfolioProjectCard';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
+import { SupportChatbotModal } from './components/SupportChatbotModal';
 import { buildInitialCvDocument } from './data/jasimData';
 import {
   CAPABILITY_PILLARS,
@@ -55,6 +57,10 @@ export default function App() {
   const [filter, setFilter] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] =
     useState<PortfolioProject | null>(null);
+  const [chatbotDemoOpen, setChatbotDemoOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('demo') === 'chatbot';
+  });
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [cvPortfolioUrl, setCvPortfolioUrl] = useState(
     PORTFOLIO_PROFILE.portfolioUrl
@@ -600,6 +606,7 @@ export default function App() {
                     key={project.id}
                     project={project}
                     onInspect={setSelectedProject}
+                    onLaunchDemo={() => setChatbotDemoOpen(true)}
                   />
                 ))}
               </div>
@@ -901,6 +908,11 @@ export default function App() {
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onLaunchDemo={() => setChatbotDemoOpen(true)}
+      />
+      <SupportChatbotModal
+        open={chatbotDemoOpen}
+        onClose={() => setChatbotDemoOpen(false)}
       />
       <CvModalDrawer
         open={cvModalOpen}
@@ -908,6 +920,19 @@ export default function App() {
         cvPortfolioUrl={cvPortfolioUrl}
         onChangeCvPortfolioUrl={setCvPortfolioUrl}
       />
+
+      {/* Floating Website AI Support Chatbot Launcher */}
+      {!chatbotDemoOpen && !cvModalOpen && !selectedProject && (
+        <button
+          type="button"
+          onClick={() => setChatbotDemoOpen(true)}
+          aria-label="Open AI Support Chatbot Demo"
+          className="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-teal-300 hover:bg-teal-200 text-slate-950 font-semibold text-xs sm:text-sm shadow-[0_12px_32px_rgba(15,23,42,0.55)] ring-1 ring-teal-200/60 transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+        >
+          <Bot className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>AI Support Chat</span>
+        </button>
+      )}
     </div>
   );
 }

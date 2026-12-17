@@ -90,8 +90,8 @@ export function buildInitialCvDocument(): CvDocument {
         stack: 'OpenAI / Claude / Gemini APIs, Python, Web Widget',
         description:
           'Custom website customer support chatbot with direct multi-LLM API integration, structured prompt routing, context retention, and automated query resolution',
-        linkLabel: 'View Portfolio',
-        linkUrl: 'https://syedjasim-analytics.github.io/portfolio/',
+        linkLabel: 'Launch Live Chatbot',
+        linkUrl: 'https://syedjasim-analytics.github.io/portfolio/?demo=chatbot',
         visible: true,
       },
       {

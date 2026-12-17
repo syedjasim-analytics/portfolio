@@ -209,13 +209,25 @@ export function applyPortfolioUrlToCv(
     .replace(/^https?:\/\//i, '')
     .replace(/\/+$/, '');
 
+  let chatbotDemoUrl = normalizedUrl;
+  try {
+    const parsed = new URL(normalizedUrl);
+    parsed.searchParams.set('demo', 'chatbot');
+    chatbotDemoUrl = parsed.toString();
+  } catch {
+    chatbotDemoUrl = normalizedUrl.includes('?')
+      ? `${normalizedUrl}&demo=chatbot`
+      : `${normalizedUrl.replace(/\/+$/, '')}/?demo=chatbot`;
+  }
+
   const next = structuredClone(cv);
   next.contact.portfolioUrl = normalizedUrl;
   next.projects = next.projects.map((p) =>
     p.id === 'support-chatbot'
       ? {
           ...p,
-          linkUrl: normalizedUrl,
+          linkLabel: 'Launch Live Chatbot',
+          linkUrl: chatbotDemoUrl,
         }
       : p
   );

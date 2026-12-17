@@ -219,10 +219,14 @@ export const CvSheet: React.FC<CvSheetProps> = ({ cv }) => {
           <p className="text-[11.1px] leading-[1.35] text-zinc-900">
             {cv.moreWorkText.includes('github.com/syedjasim-analytics') ? (
               <>
-                {cv.moreWorkText
-                  .split('github.com/syedjasim-analytics')[0]
-                  .split('syedjasim-analytics.github.io')
-                  .map((part, i, arr) => (
+                {(() => {
+                  const prefix = cv.moreWorkText.split('github.com/syedjasim-analytics')[0];
+                  const portfolioHost = prefix.includes('syedjasim-analytics.github.io/portfolio/')
+                    ? 'syedjasim-analytics.github.io/portfolio/'
+                    : prefix.includes('syedjasim-analytics.github.io/portfolio')
+                    ? 'syedjasim-analytics.github.io/portfolio'
+                    : 'syedjasim-analytics.github.io';
+                  return prefix.split(portfolioHost).map((part, i, arr) => (
                     <React.Fragment key={i}>
                       {part}
                       {i < arr.length - 1 && (
@@ -232,11 +236,12 @@ export const CvSheet: React.FC<CvSheetProps> = ({ cv }) => {
                           rel="noreferrer"
                           className="underline text-[#1B365D]"
                         >
-                          syedjasim-analytics.github.io
+                          {portfolioHost}
                         </a>
                       )}
                     </React.Fragment>
-                  ))}
+                  ));
+                })()}
                 <a
                   href={cv.moreWorkUrl}
                   target="_blank"

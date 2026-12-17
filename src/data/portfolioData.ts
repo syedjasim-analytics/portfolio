@@ -13,6 +13,7 @@ export interface PortfolioProject {
   linkUrl: string;
   imageUrl?: string;
   visualType?: 'aqi' | 'housing' | 'hr-coffee';
+  hasLiveDemo?: boolean;
 }
 
 export interface CapabilityPillar {
@@ -121,18 +122,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Multi-Model Customer Support Website Chatbot',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
-    stack: 'OpenAI · Claude · Gemini APIs · Python · Web Widget',
-    metric: '24/7 Automated Query Resolution',
+    stack: 'Gemini 4 · OpenAI · Claude · Python · Multimodal Widget',
+    metric: 'Live AI Demo · Multimodal & SLA Routing',
     summary:
-      'Production-ready website customer support chatbot built with direct multi-model LLM API integration, structured prompt routing, context retention, and human escalation fallback.',
+      'Interactive website customer support chatbot engineered with multi-model intent routing, context retention, image/screenshot inspection, and structured CRM human escalation handoff.',
     highlights: [
-      'Direct API integration across OpenAI, Anthropic Claude, and Google Gemini with seamless model switching.',
-      'Context-aware conversation handling for product questions, order inquiries, and FAQ resolution.',
-      'Clean embeddable web widget paired with a Python backend API handler.',
+      'Live multi-turn Support Studio & Embeddable Website Widget supporting text and screenshot uploads.',
+      'Structured JSON intent classification, priority SLA scoring (P1–P3), and one-click human ticket handoff.',
+      'Direct API routing across Fast FAQ, Deep Technical Reasoning, and Strict Escalation profiles.',
     ],
     linkLabel: 'Explore on GitHub',
     linkUrl: 'https://github.com/syedjasim-analytics',
     imageUrl: './images/project_teal_chatbot_1797403899285.jpg',
+    hasLiveDemo: true,
   },
   {
     id: 'ai-automation-suite',

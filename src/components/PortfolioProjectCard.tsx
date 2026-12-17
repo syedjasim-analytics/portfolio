@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Eye } from 'lucide-react';
+import { ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
 import { PortfolioProject } from '../data/portfolioData';
 
 interface PortfolioProjectCardProps {
   project: PortfolioProject;
   onInspect: (project: PortfolioProject) => void;
+  onLaunchDemo?: (project: PortfolioProject) => void;
 }
 
 const SecondaryVisual: React.FC<{ type?: PortfolioProject['visualType'] }> = ({
@@ -137,6 +138,7 @@ const SecondaryVisual: React.FC<{ type?: PortfolioProject['visualType'] }> = ({
 export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({
   project,
   onInspect,
+  onLaunchDemo,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -144,23 +146,47 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({
     <article className="group relative grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 p-4 sm:-mx-4 rounded-xl transition-all duration-200 hover:bg-slate-800/45 hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.12)] lg:group-hover/list:opacity-55 lg:hover:!opacity-100">
       {/* Left Thumbnail Column */}
       <div className="sm:col-span-4 pt-1">
-        <div className="aspect-video w-full rounded-lg overflow-hidden border border-slate-700/50 bg-[#0B1221] group-hover:border-teal-300/40 transition-colors">
-          {project.imageUrl && !imgFailed ? (
-            <img
-              src={project.imageUrl}
-              alt={project.title}
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-              className={`w-full h-full object-cover transition-transform duration-300 ${
-                project.id === 'hospital-er'
-                  ? 'scale-[1.14] group-hover:scale-[1.18]'
-                  : 'group-hover:scale-[1.03]'
-              }`}
-            />
-          ) : (
-            <SecondaryVisual type={project.visualType} />
-          )}
-        </div>
+        {project.hasLiveDemo && onLaunchDemo ? (
+          <button
+            type="button"
+            onClick={() => onLaunchDemo(project)}
+            aria-label={`Open live demo for ${project.title}`}
+            className="block w-full text-left aspect-video rounded-lg overflow-hidden border border-teal-300/35 bg-[#0B1221] group-hover:border-teal-300/70 transition-colors relative cursor-pointer"
+          >
+            {project.imageUrl && !imgFailed ? (
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            ) : (
+              <SecondaryVisual type={project.visualType} />
+            )}
+            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950/90 border border-teal-300/40 text-[10px] font-mono font-semibold text-teal-300">
+              LIVE AI DEMO
+            </span>
+          </button>
+        ) : (
+          <div className="aspect-video w-full rounded-lg overflow-hidden border border-slate-700/50 bg-[#0B1221] group-hover:border-teal-300/40 transition-colors">
+            {project.imageUrl && !imgFailed ? (
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className={`w-full h-full object-cover transition-transform duration-300 ${
+                  project.id === 'hospital-er'
+                    ? 'scale-[1.14] group-hover:scale-[1.18]'
+                    : 'group-hover:scale-[1.03]'
+                }`}
+              />
+            ) : (
+              <SecondaryVisual type={project.visualType} />
+            )}
+          </div>
+        )}
       </div>
 
       {/* Right Editorial Details */}
@@ -172,29 +198,54 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({
         </div>
 
         <h3 className="mt-1.5 font-display text-base sm:text-lg font-semibold text-slate-100 group-hover:text-teal-300 transition-colors leading-snug">
-          <a
-            href={project.linkUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline"
-          >
-            {(() => {
-              const parts = project.title.trim().split(' ');
-              const lastWord = parts.pop() || '';
-              return (
-                <>
-                  {parts.length > 0 ? `${parts.join(' ')} ` : ''}
-                  <span className="whitespace-nowrap">
-                    {lastWord}
-                    <ArrowUpRight
-                      className="inline-block w-3.5 h-3.5 ml-1 -translate-y-0.5 text-slate-400 group-hover:text-teal-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </>
-              );
-            })()}
-          </a>
+          {project.hasLiveDemo && onLaunchDemo ? (
+            <button
+              type="button"
+              onClick={() => onLaunchDemo(project)}
+              className="inline text-left cursor-pointer"
+            >
+              {(() => {
+                const parts = project.title.trim().split(' ');
+                const lastWord = parts.pop() || '';
+                return (
+                  <>
+                    {parts.length > 0 ? `${parts.join(' ')} ` : ''}
+                    <span className="whitespace-nowrap">
+                      {lastWord}
+                      <ArrowUpRight
+                        className="inline-block w-3.5 h-3.5 ml-1 -translate-y-0.5 text-teal-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </>
+                );
+              })()}
+            </button>
+          ) : (
+            <a
+              href={project.linkUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline"
+            >
+              {(() => {
+                const parts = project.title.trim().split(' ');
+                const lastWord = parts.pop() || '';
+                return (
+                  <>
+                    {parts.length > 0 ? `${parts.join(' ')} ` : ''}
+                    <span className="whitespace-nowrap">
+                      {lastWord}
+                      <ArrowUpRight
+                        className="inline-block w-3.5 h-3.5 ml-1 -translate-y-0.5 text-slate-400 group-hover:text-teal-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </>
+                );
+              })()}
+            </a>
+          )}
         </h3>
 
         <p className="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -206,6 +257,17 @@ export const PortfolioProjectCard: React.FC<PortfolioProjectCardProps> = ({
         </p>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-4">
+          {project.hasLiveDemo && onLaunchDemo && (
+            <button
+              type="button"
+              onClick={() => onLaunchDemo(project)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-950 bg-teal-300 hover:bg-teal-200 rounded-md transition-colors whitespace-nowrap"
+            >
+              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Launch Live Demo</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => onInspect(project)}
