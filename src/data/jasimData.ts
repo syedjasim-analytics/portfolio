@@ -15,51 +15,59 @@ export const BASE_CONTACT = {
 export function buildInitialCvDocument(): CvDocument {
   return {
     fullName: 'MUHAMMAD JASIM ALI',
-    roleTitle: 'DATA ANALYST & POWER BI DEVELOPER',
+    roleTitle: 'ANALYTICS ENGINEER & BI DEVELOPER | AZURE & POWER BI',
     contact: { ...BASE_CONTACT },
     summary:
-      'Data Analyst & Power BI Developer based in Karachi with hands-on experience designing Star Schema Power BI dashboards, DAX models, and Excel/Power Query reporting workflows. Published 4 interactive Power BI reports analyzing $2.30M in retail sales, Rs 188M+ in automotive revenue, hospital ER operations, and regional air quality data. Currently learning Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL) and AWS fundamentals. Seeking a full-time or remote Data Analyst or Power BI Developer role.',
+      'Analytics Engineer & BI Developer based in Karachi with 2+ years of hands-on experience designing Star Schema Power BI dashboards, DAX models, and automated reporting pipelines—building cloud ETL skills on Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL) with secondary AWS exposure. Published 4 interactive Power BI reports analyzing $2.30M+ in retail sales, Rs 188M+ in automotive revenue, and 50,000+ operational records. Seeking a full-time or remote BI Developer, Analytics Engineer, or Junior Azure Data Engineer role.',
     skills: [
       {
         id: 'bi',
-        category: 'Power BI & Visualization',
+        category: 'BI, Star Schema & Power BI',
         items:
-          'Power BI Desktop & Service (DAX, Star Schema Modeling, Power Query, Drill-through, Bookmarks, Row-Level Security, .pbip), Tableau, Looker Studio, Executive KPI Design',
+          'Power BI (DAX, Star Schema Modeling, Drill-through, Bookmarks, Row-Level Security, .pbip), Tableau, Looker Studio, KPI Framework Design, MIS & Executive Reporting',
+        visible: true,
+      },
+      {
+        id: 'cloud',
+        category: 'Cloud Data Engineering (Azure & AWS)',
+        items:
+          'Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL), Medallion Architecture (Bronze/Silver/Gold), Parquet & Partitioning, AWS Track (S3, Glue PySpark, Athena, Lambda)',
         visible: true,
       },
       {
         id: 'technical',
-        category: 'Data & Programming',
+        category: 'Programming & Data Tools',
         items:
-          'SQL, Advanced Excel (Pivot Tables, XLOOKUP, Dynamic Arrays, Macros), Python (data cleaning & reporting scripts), Data Validation & Profiling',
+          'SQL, Python (ETL & Automation Scripts, APIs, Data Cleaning), Power Query, Advanced Excel (Pivot Tables, XLOOKUP, Dynamic Arrays, Macros)',
         visible: true,
       },
       {
-        id: 'reporting',
-        category: 'Reporting & Operations',
+        id: 'workflows',
+        category: 'Reporting Pipelines & Workflows',
         items:
-          'MIS & Daily Program Reporting, Stakeholder Requirements, Git & GitHub',
+          'Scheduled Daily KPI Reporting Pipelines, Social Media Reply & DM Automation, Webhook/API Integration, Agentic Workflows (OpenCode, Antigravity, Claude)',
         visible: true,
       },
       {
-        id: 'learning',
-        category: 'Currently Learning',
+        id: 'genai',
+        category: 'Generative AI & LLM APIs',
         items:
-          'Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL) and AWS fundamentals',
+          'Direct Multi-Model API Integration (OpenAI, Anthropic Claude, Google Gemini, Groq, Ollama), Custom Website Customer Support Chatbots, Intent Routing',
         visible: true,
       },
     ],
     experience: [
       {
         id: 'freelance',
-        role: 'Data Analyst & Power BI Developer',
+        role: 'BI & Analytics Engineer',
         company: 'Freelance, Client Engagements',
-        period: 'Jan 2024 - Present',
+        period: 'January 2024 - Present',
         location: 'Karachi, Pakistan',
         bullets: [
-          'Published 4 live interactive Power BI dashboards across retail ($2.30M sales / $286K profit, 12.5% margin), automotive (Rs 188M+ sales, 23.86% margin), healthcare ER operations, and geospatial AQI analysis',
-          'Built Star Schema semantic models, custom DAX measures, and Git-backed .pbip reporting files for clean version control and review',
-          'Prepared stakeholder-ready KPI summaries and repeatable Power Query and Excel data cleaning workflows for recurring sales and operations reviews',
+          'Published 4 live interactive Power BI dashboards across retail ($2.30M sales / $286K profit), automotive (Rs 188M+ revenue), healthcare ER operations, and geospatial AQI tracking on 50,000+ record datasets',
+          'Built Star Schema semantic models, custom DAX measures, and Git-backed .pbip reporting workflows designed for clean Azure ADLS Gen2 / SQL serving layers',
+          'Automated scheduled daily KPI reporting pipelines and multi-model LLM integrations (OpenAI, Claude, Gemini) using Python, OpenCode, and Antigravity',
+          'Translated stakeholder requirements into executive dashboards and structured decision packs for regional sales and operations review',
         ],
         visible: true,
       },
@@ -84,7 +92,7 @@ export function buildInitialCvDocument(): CvDocument {
         title: 'US Superstore Executive Sales & Profit Leak Dashboard',
         stack: 'Power BI (.pbip), DAX, Star Schema Modeling',
         description:
-          'Two-page executive Power BI report analyzing 9,994 retail orders (5,009 unique orders), $2.30M in sales, and $286K profit (12.5% margin) to isolate state revenue and discount-driven profit leaks',
+          'Two-page executive Power BI report analyzing 9,994 retail orders ($2.30M sales, $286K profit, 12.5% margin) to isolate state revenue and discount-driven profit leaks',
         linkLabel: 'View Live Dashboard',
         linkUrl:
           'https://app.powerbi.com/view?r=eyJrIjoiYmMzYjdhNWQtNDBmOC00NWE3LWE0MzItYjY2M2M4NTA3ZDQ1IiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
@@ -95,7 +103,7 @@ export function buildInitialCvDocument(): CvDocument {
         title: 'Honda Two-Wheeler BI Report',
         stack: 'Power BI, DAX',
         description:
-          'Sales, profitability, and customer-rating analytics across states, bike segments, and payment modes, tracking Rs 188M+ sales and 23.86% gross profit margin',
+          'Sales, profitability, and customer-rating analytics across states, bike segments, and payment modes, tracking Rs 188M+ sales and 23.86% profit margin',
         linkLabel: 'View Live Dashboard',
         linkUrl:
           'https://app.powerbi.com/view?r=eyJrIjoiZmU3NTZjYzEtMzE0NS00Y2Q1LTg0MWEtOGQxYTYzM2UxZjZjIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
@@ -104,9 +112,9 @@ export function buildInitialCvDocument(): CvDocument {
       {
         id: 'hospital-er',
         title: 'Hospital ER Analytics Dashboard',
-        stack: 'Power BI, DAX, Power Query',
+        stack: 'Power BI, DAX',
         description:
-          'Emergency room analytics tracking patient admission volume, wait-time distribution, satisfaction scores, and department-wise referral trends',
+          'Emergency room analytics tracking patient volume, wait times, satisfaction scores, and department-wise referral trends',
         linkLabel: 'View Live Dashboard',
         linkUrl:
           'https://app.powerbi.com/view?r=eyJrIjoiOWU3MjdlNmYtZDNlZC00Mzc0LWFlOWUtMTAwY2FjODgwYzUwIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
@@ -114,13 +122,33 @@ export function buildInitialCvDocument(): CvDocument {
       },
       {
         id: 'aqi-dashboard',
-        title: 'AQI Index Geospatial Analysis',
+        title: 'AQI Index Geospatial Analysis Dashboard',
         stack: 'Power BI, Geospatial Mapping, DAX',
         description:
-          'State-wise air quality analysis with map visuals, AQI trend tracking, and good, moderate, and hazardous air-day breakdowns across regions',
+          'State-wise air quality analysis with live map, AQI trend tracking, and good/bad air-day breakdown across regions',
         linkLabel: 'View Live Dashboard',
         linkUrl:
           'https://app.powerbi.com/view?r=eyJrIjoiNDM3YTkyMWYtZGUwNy00MmUzLTliNTktNjQ1MDJjZTM0MjhkIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
+        visible: true,
+      },
+      {
+        id: 'llm-chatbot',
+        title: 'Multi-Model Customer Support Website Chatbot',
+        stack: 'OpenAI / Claude / Gemini APIs, Python, Web Widget',
+        description:
+          'Custom website customer support chatbot with direct multi-LLM API integration, structured prompt routing, context retention, and automated query resolution',
+        linkLabel: 'Launch Live Chatbot',
+        linkUrl: 'https://syedjasim-analytics.github.io/portfolio/?demo=chatbot',
+        visible: true,
+      },
+      {
+        id: 'automation-suite',
+        title: 'Social Media Reply & Daily Reporting Automation Suite',
+        stack: 'OpenCode, Antigravity, Claude, Python Scripts',
+        description:
+          'Automated workflows handling social media comment/DM reply management and scheduled daily KPI reporting pipelines with code-driven scripts',
+        linkLabel: 'View on GitHub',
+        linkUrl: 'https://github.com/syedjasim-analytics/social-reporting-automation-suite',
         visible: true,
       },
     ],
@@ -155,7 +183,7 @@ export function buildInitialCvDocument(): CvDocument {
       },
     ],
     moreWorkText:
-      'Live Power BI dashboards and additional work are available on my Portfolio (syedjasim-analytics.github.io/portfolio/) and GitHub (github.com/syedjasim-analytics).',
+      'More live Power BI dashboards and reporting repositories are available on my Portfolio (syedjasim-analytics.github.io/portfolio) and GitHub: github.com/syedjasim-analytics',
     moreWorkUrl: 'https://github.com/syedjasim-analytics',
   };
 }

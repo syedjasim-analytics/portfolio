@@ -4,17 +4,19 @@ import { buildInitialCvDocument } from '../data/jasimData';
 import { assessOnePageFit, buildPdfFilename } from './cvLogic';
 import { buildCvPdfDoc } from './pdfExport';
 
-test('CV document uses Data Analyst & Power BI Developer title and verified links', () => {
+test('CV document matches attached PDF content and verified links', () => {
   const cv = buildInitialCvDocument();
   assert.equal(cv.fullName, 'MUHAMMAD JASIM ALI');
-  assert.equal(cv.roleTitle, 'DATA ANALYST & POWER BI DEVELOPER');
+  assert.equal(cv.roleTitle, 'ANALYTICS ENGINEER & BI DEVELOPER | AZURE & POWER BI');
+  assert.equal(cv.contact.email, 'syedjasim76@gmail.com');
   assert.equal(cv.contact.portfolioUrl, 'https://syedjasim-analytics.github.io/portfolio/');
   assert.equal(cv.contact.linkedinUrl, 'https://www.linkedin.com/in/syed-jasim-ali/');
   assert.equal(cv.contact.githubUrl, 'https://github.com/syedjasim-analytics');
 
-  assert.equal(cv.projects.length, 4);
-  for (const proj of cv.projects) {
-    assert.ok(proj.linkUrl.startsWith('https://app.powerbi.com/view?r='));
+  assert.equal(cv.skills.length, 5);
+  assert.equal(cv.projects.length, 6);
+  for (let i = 0; i < 4; i++) {
+    assert.ok(cv.projects[i].linkUrl.startsWith('https://app.powerbi.com/view?r='));
   }
 
   assert.equal(

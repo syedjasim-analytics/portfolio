@@ -26,6 +26,8 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         run: npm install --legacy-peer-deps
+      - name: Strip private attachment folder
+        run: rm -rf public/assets dist/assets/aistudio
       - name: Build static site
         run: npm run build
       - name: Setup Pages
