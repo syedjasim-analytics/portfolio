@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn Showcase Pack — Retail Medallion Fabric</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #0b0b0e;
+        color: #f4f4f5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.5;
+        padding: 32px 20px 64px;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #262630;
+        margin-bottom: 32px;
+      }
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f2b134;
+        margin-bottom: 6px;
+      }
+      h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+      .sub { color: #a1a1aa; font-size: 15px; margin-top: 6px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid #2e2e3a;
+        background: #17171e;
+        color: #f4f4f5;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .btn:hover { border-color: #f2b134; }
+      .btn-gold {
+        background: #f2b134;
+        color: #111113;
+        border-color: #f2b134;
+      }
+      .btn-gold:hover { background: #e0a127; border-color: #e0a127; }
+      .card {
+        background: #141419;
+        border: 1px solid #262630;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .card-pad { padding: 20px; }
+      .cover-section { margin-bottom: 36px; }
+      .section-title {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #f2b134;
+        margin-bottom: 12px;
+      }
+      .card-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 16px;
+        border-top: 1px solid #262630;
+        background: #181820;
+      }
+      .card-meta strong { display: block; font-size: 14px; color: #f4f4f5; }
+      .card-meta span { font-size: 12px; color: #a1a1aa; }
+      img { display: block; width: 100%; height: auto; background: #0b0b0e; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+      pre.caption {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: inherit;
+        font-size: 14px;
+        color: #d4d4d8;
+        line-height: 1.6;
+        background: #0f0f14;
+        border: 1px solid #262630;
+        border-radius: 8px;
+        padding: 16px;
+        margin-top: 12px;
+      }
+      .note { color: #a1a1aa; font-size: 13px; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="kicker">Muhammad Jasim Ali · LinkedIn Pack</div>
+          <h1>Microsoft Fabric Medallion Lakehouse — LinkedIn Assets</h1>
+          <p class="sub">All screenshots cropped cleanly from live Fabric execution &amp; framed for high-engagement LinkedIn posts.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="./retail_medallion_linkedin_carousel.pdf" download="retail_medallion_linkedin_carousel.pdf">
+            Download 6-Page PDF Carousel
+          </a>
+          <a class="btn" href="../">Back to Portfolio</a>
+        </div>
+      </header>
+
+      <section class="cover-section">
+        <div class="section-title">Scheduled Separate Posts (1080 × 1350 Portrait — Full Size on LinkedIn!)</div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));margin-bottom:24px;">
+          <div class="card">
+            <img src="./post1_kal_6pm_overview.png" alt="Post 1 Kal 6 PM Executive Overview" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Post 1 · Kal 6:00 PM (Page 1)</strong>
+                <span>post1_kal_6pm_overview.png</span>
+              </div>
+              <a class="btn btn-gold" href="./post1_kal_6pm_overview.png" download="post1_kal_6pm_overview.png">Download PNG</a>
+            </div>
+            <div class="card-pad" style="border-top:1px solid #262630;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:13px;color:#f2b134;text-transform:uppercase;letter-spacing:0.08em;">Post 1 Caption</strong>
+                <button type="button" class="btn" data-copy="cap1">Copy Caption</button>
+              </div>
+              <pre class="caption" id="cap1">I don’t build basic Excel charts.
+I build Microsoft Fabric Lakehouses that catch -$135.4K profit leaks.
+
+Most dashboards only tell you "Sales were $2.30M."
+That hides the real story.
+
+So I built an end-to-end Medallion Lakehouse on Microsoft Fabric — live, audited, and connected straight to Power BI via Direct Lake:
+
+• 3 Delta Lakehouses on OneLake: lh_bronze → lh_silver → lh_gold
+• PySpark pipeline (20/20 Spark jobs succeeded) reconciling every single row:
+  10,800 raw → 806 quarantined (invalid/missing order date) → 1 deduped → 9,993 clean rows
+• Star Schema semantic model (sm_retail_gold): 4 single-direction *:1 relationships, 14 DAX measures, marked date table, and RLS (Region_East_Only)
+• 2-page dark-gold PBIP/PBIR dashboard (21 visuals, 0 validation errors) deployed via Fabric REST API
+
+Headline numbers (verified via live DAX):
+• Total Sales: $2.30M
+• Total Profit: $286.4K (12.47% margin)
+• 30%+ Discount Loss: -$135.4K
+
+Tomorrow at 6:00 PM, I’m dropping Part 2: the exact Root Cause — which states, sub-categories, and products bled that money.
+
+Full PySpark notebooks, DAX docs &amp; PBIP report source:
+https://github.com/syedjasim-analytics/retail-medallion-fabric
+
+Live Portfolio:
+https://syedjasim-analytics.github.io/portfolio/
+
+Open to Data Analyst, BI Developer &amp; Analytics Engineer roles (on-site or remote).
+
+#MicrosoftFabric #PowerBI #DataEngineering #AnalyticsEngineering #PySpark #DeltaLake #DirectLake #DAX #MedallionArchitecture #BusinessIntelligence</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./post2_parson_6pm_root_cause.png" alt="Post 2 Parson 6 PM Root Cause" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Post 2 · Parson 6:00 PM (Page 2)</strong>
+                <span>post2_parson_6pm_root_cause.png</span>
+              </div>
+              <a class="btn btn-gold" href="./post2_parson_6pm_root_cause.png" download="post2_parson_6pm_root_cause.png">Download PNG</a>
+            </div>
+            <div class="card-pad" style="border-top:1px solid #262630;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:13px;color:#f2b134;text-transform:uppercase;letter-spacing:0.08em;">Post 2 Caption</strong>
+                <button type="button" class="btn" data-copy="cap2">Copy Caption</button>
+              </div>
+              <pre class="caption" id="cap2">I don’t hand stakeholders a pretty chart and walk away.
+I show them where the money is leaking — and what to stop doing tomorrow.
+
+Following up on Part 1 (my Microsoft Fabric Medallion Lakehouse), here is Page 2: Root Cause &amp; Action Plan.
+
+The brutal truth hidden inside $2.30M in sales:
+• 0% No Discount: +$320,987.60 profit (+29.51% margin, 0 loss lines)
+• 20–29% Caution: Still profitable (+$90,337.31 profit, 11.82% margin)
+• 30%+ Profit-Leak Risk: -$135,364.00 LOSS (-37.34% margin) — 96.8% of these orders (1,347 of 1,392) lose money and wipe out 42.2% of full-price profit.
+
+Where the leak concentrates (verified live in sm_retail_gold):
+• Worst states: Texas (-$25,729.36), Ohio (-$16,959.32), Pennsylvania (-$15,559.96)
+• Only 3 of 17 sub-categories lose money overall: Tables (-$17,725.48), Bookcases (-$3,472.56), Supplies (-$1,189.10)
+• #1 loss product: Cubify CubeX 3D Printer Double Head Print (-$8,879.97)
+
+The recommendation:
+Stop blind discounting. Add a manager-approval guardrail on heavy discounts — protect the margin before pushing top-line revenue.
+
+Also verified with Row-Level Security (Region_East_Only): Sales $669,570.50 | Profit $89,289.86 | 552 Loss Orders.
+
+Full notebooks, verified DAX KPIs &amp; PBIP/PBIR code:
+https://github.com/syedjasim-analytics/retail-medallion-fabric
+
+Portfolio:
+https://syedjasim-analytics.github.io/portfolio/
+
+If you’re hiring a BI Developer or Analytics Engineer who builds end-to-end systems that explain WHY — let’s connect.
+
+#PowerBI #MicrosoftFabric #AnalyticsEngineering #DataAnalytics #DAX #DirectLake #RowLevelSecurity #ProfitLeakage #DataStorytelling #OpenToWork</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cover-section">
+        <div class="section-title">Featured / Single-Image Post Banner (1200 × 627)</div>
+        <div class="card">
+          <img src="./00_linkedin_cover_1200x627.png" alt="LinkedIn Cover Banner" />
+          <div class="card-bar">
+            <div class="card-meta">
+              <strong>00_linkedin_cover_1200x627.png</strong>
+              <span>Best for Featured section, link preview, or single-image post</span>
+            </div>
+            <a class="btn btn-gold" href="./00_linkedin_cover_1200x627.png" download="00_linkedin_cover_1200x627.png">Download PNG</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">6-Slide LinkedIn Carousel (1080 × 1350 Portrait)</div>
+        <div class="grid">
+          <div class="card">
+            <img src="./01_slide_overview.png" alt="Slide 1 Overview" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 01 · Hook &amp; Live Dashboard</strong>
+                <span>01_slide_overview.png</span>
+              </div>
+              <a class="btn" href="./01_slide_overview.png" download="01_slide_overview.png">Download</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./02_slide_architecture.png" alt="Slide 2 Architecture" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 02 · Medallion Task Flow</strong>
+                <span>02_slide_architecture.png</span>
+              </div>
+              <a class="btn" href="./02_slide_architecture.png" download="02_slide_architecture.png">Download</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./03_slide_spark_dq.png" alt="Slide 3 PySpark DQ" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 03 · 20/20 Spark &amp; Quarantine</strong>
+                <span>03_slide_spark_dq.png</span>
+              </div>
+              <a class="btn" href="./03_slide_spark_dq.png" download="03_slide_spark_dq.png">Download</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./04_slide_gold_table.png" alt="Slide 4 Gold Table" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 04 · Gold Layer Profit Leak</strong>
+                <span>04_slide_gold_table.png</span>
+              </div>
+              <a class="btn" href="./04_slide_gold_table.png" download="04_slide_gold_table.png">Download</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./05_slide_star_schema.png" alt="Slide 5 Star Schema" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 05 · Star Schema &amp; Direct Lake</strong>
+                <span>05_slide_star_schema.png</span>
+              </div>
+              <a class="btn" href="./05_slide_star_schema.png" download="05_slide_star_schema.png">Download</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./06_slide_action_plan.png" alt="Slide 6 Action Plan" />
+            <div class="card-bar">
+              <div class="card-meta">
+                <strong>Slide 06 · Root Cause &amp; CTA</strong>
+                <span>06_slide_action_plan.png</span>
+              </div>
+              <a class="btn" href="./06_slide_action_plan.png" download="06_slide_action_plan.png">Download</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-pad">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div class="section-title" style="margin-bottom:0;">Ready-to-Post LinkedIn Caption</div>
+          <button type="button" class="btn btn-gold" id="copyBtn">Copy Caption</button>
+        </div>
+        <pre class="caption" id="captionText">Where did -$135,364 in retail profit disappear?
+
+I built an end-to-end Microsoft Fabric Medallion Lakehouse to find out — from raw CSV ingestion all the way to a Direct Lake Power BI executive dashboard.
+
+What I built (100% live in Fabric):
+• 3 Delta Lakehouses on OneLake: lh_bronze → lh_silver → lh_gold
+• PySpark pipeline (20/20 Spark jobs succeeded) reconciling every row:
+  10,800 raw → 806 quarantined (invalid/missing order date) → 1 deduped → 9,993 clean rows
+• Star Schema semantic model (sm_retail_gold) on Direct Lake:
+  4 single-direction *:1 relationships, 14 DAX measures, marked date table, and RLS (Region_East_Only)
+• 2-page dark-gold PBIP/PBIR dashboard (21 visuals, 0 validation errors) deployed via Fabric REST API
+
+Key verified findings:
+• Total Sales: $2.30M | Profit: $286.4K | Margin: 12.47%
+• 0% No Discount: +$321.0K profit (+29.51% margin, 0 loss lines)
+• 30%+ Discounts: -$135.4K LOSS (-37.34% margin, 1,347 of 1,392 orders lost money) — wiping out 42.2% of full-price profit
+• Worst states: Texas (-$25.7K), Ohio (-$17.0K), Pennsylvania (-$15.6K)
+• Recommendation: Cap standard discounts at 20% and require manager approval above 20%.
+
+Full PySpark notebooks, DAX verification docs, data dictionary &amp; PBIP/PBIR report source:
+https://github.com/syedjasim-analytics/retail-medallion-fabric
+
+Live Portfolio:
+https://syedjasim-analytics.github.io/portfolio/
+
+Open to Data Analyst, BI Developer &amp; Analytics Engineer roles (on-site or remote).
+
+#MicrosoftFabric #PowerBI #DataEngineering #AnalyticsEngineering #PySpark #DeltaLake #DirectLake #DAX #MedallionArchitecture #Portfolio</pre>
+        <p class="note">Tip: LinkedIn par <strong>"Upload a document"</strong> choose kar ke <strong>retail_medallion_linkedin_carousel.pdf</strong> upload karein — 6 swipeable slides seedha show honge!</p>
+      </section>
+    </div>
+    <script>
+      async function copyFrom(btn, el) {
+        if (!el) return;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          btn.textContent = 'Copied!';
+        } catch {
+          btn.textContent = 'Select & Copy';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      }
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        copyFrom(this, document.getElementById('captionText'));
+      });
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyFrom(this, document.getElementById(this.getAttribute('data-copy')));
+        });
+      });
+    </script>
+  </body>
+</html>
