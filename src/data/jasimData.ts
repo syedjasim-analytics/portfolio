@@ -15,44 +15,44 @@ export const BASE_CONTACT = {
 export function buildInitialCvDocument(): CvDocument {
   return {
     fullName: 'MUHAMMAD JASIM ALI',
-    roleTitle: 'ANALYTICS ENGINEER & BI DEVELOPER | AZURE & POWER BI',
+    roleTitle: 'ANALYTICS ENGINEER & BI DEVELOPER | FABRIC, AZURE & POWER BI',
     contact: { ...BASE_CONTACT },
     summary:
-      'Analytics Engineer & BI Developer based in Karachi with 2+ years of hands-on experience designing Star Schema Power BI dashboards, DAX models, and automated reporting pipelines—building cloud ETL skills on Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL) with secondary AWS exposure. Published 4 interactive Power BI reports analyzing $2.30M+ in retail sales, Rs 188M+ in automotive revenue, and 50,000+ operational records. Seeking a full-time or remote BI Developer, Analytics Engineer, or Junior Azure Data Engineer role.',
+      'Analytics Engineer & BI Developer based in Karachi with 2+ years of hands-on experience designing Microsoft Fabric Medallion lakehouses, Star Schema Power BI dashboards, DAX models, and automated reporting pipelines. Built an end-to-end Fabric Lakehouse (10,800 raw → 9,993 clean rows, Direct Lake, RLS) isolating -$135.4K in discount losses, plus 4 live Power BI reports covering $2.30M+ sales, Rs 188M+ automotive revenue, and 50,000+ records. Seeking full-time or remote BI Developer, Analytics Engineer, or Junior Data Engineer roles.',
     skills: [
       {
         id: 'bi',
         category: 'BI, Star Schema & Power BI',
         items:
-          'Power BI (DAX, Star Schema Modeling, Drill-through, Bookmarks, Row-Level Security, .pbip), Tableau, Looker Studio, KPI Framework Design, MIS & Executive Reporting',
+          'Power BI (DAX, Star Schema, Direct Lake, Time Intelligence, Drill-through, RLS, .pbip/.pbir), Tableau, Looker Studio, KPI & Executive MIS Reporting',
         visible: true,
       },
       {
         id: 'cloud',
-        category: 'Cloud Data Engineering (Azure & AWS)',
+        category: 'Cloud Data Engineering (Fabric & Azure)',
         items:
-          'Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL), Medallion Architecture (Bronze/Silver/Gold), Parquet & Partitioning, AWS Track (S3, Glue PySpark, Athena, Lambda)',
+          'Microsoft Fabric (OneLake, Lakehouse, Data Pipelines, PySpark, Direct Lake), Delta Lake, Medallion Architecture (Bronze/Silver/Gold), Azure (Data Factory, ADLS Gen2, Azure SQL)',
         visible: true,
       },
       {
         id: 'technical',
         category: 'Programming & Data Tools',
         items:
-          'SQL, Python (ETL & Automation Scripts, APIs, Data Cleaning), Power Query, Advanced Excel (Pivot Tables, XLOOKUP, Dynamic Arrays, Macros)',
+          'SQL, Python (PySpark, ETL & Automation Scripts, APIs, Data Cleaning), Power Query, Advanced Excel (Pivot Tables, XLOOKUP, Dynamic Arrays, Macros)',
         visible: true,
       },
       {
         id: 'workflows',
         category: 'Reporting Pipelines & Workflows',
         items:
-          'Scheduled Daily KPI Reporting Pipelines, Social Media Reply & DM Automation, Webhook/API Integration, Agentic Workflows (OpenCode, Antigravity, Claude)',
+          'Scheduled Daily KPI Reporting Pipelines, Fabric REST API Deployment, Webhook/API Integration, Agentic Workflows (OpenCode, Antigravity, Claude)',
         visible: true,
       },
       {
         id: 'genai',
         category: 'Generative AI & LLM APIs',
         items:
-          'Direct Multi-Model API Integration (OpenAI, Anthropic Claude, Google Gemini, Groq, Ollama), Custom Website Customer Support Chatbots, Intent Routing',
+          'Direct Multi-Model API Integration (OpenAI, Anthropic Claude, Google Gemini, Groq, Ollama), Prompt Engineering, Automated Reporting Workflows',
         visible: true,
       },
     ],
@@ -64,10 +64,10 @@ export function buildInitialCvDocument(): CvDocument {
         period: 'January 2024 - Present',
         location: 'Karachi, Pakistan',
         bullets: [
-          'Published 4 live interactive Power BI dashboards across retail ($2.30M sales / $286K profit), automotive (Rs 188M+ revenue), healthcare ER operations, and geospatial AQI tracking on 50,000+ record datasets',
-          'Built Star Schema semantic models, custom DAX measures, and Git-backed .pbip reporting workflows designed for clean Azure ADLS Gen2 / SQL serving layers',
-          'Automated scheduled daily KPI reporting pipelines and multi-model LLM integrations (OpenAI, Claude, Gemini) using Python, OpenCode, and Antigravity',
-          'Translated stakeholder requirements into executive dashboards and structured decision packs for regional sales and operations review',
+          'Built an end-to-end Microsoft Fabric Medallion Lakehouse (Bronze/Silver/Gold Delta tables, 20/20 Spark jobs) processing 10,800 rows to 9,993 Star Schema records with 806 quarantined',
+          'Modeled Direct Lake semantic layer (sm_retail_gold) with 14 DAX measures, RLS (Region_East_Only), and a 2-page PBIP/PBIR report isolating -$135.4K in 30%+ discount losses',
+          'Published 4 live interactive Power BI dashboards across retail ($2.30M sales / $286K profit), automotive (Rs 188M+ revenue), hospital ER, and geospatial AQI on 50,000+ record datasets',
+          'Automated daily KPI reporting pipelines and executive decision packs using Python, SQL, Power Query, and Git-backed .pbip workflows',
         ],
         visible: true,
       },
@@ -87,6 +87,16 @@ export function buildInitialCvDocument(): CvDocument {
       },
     ],
     projects: [
+      {
+        id: 'fabric-medallion-retail',
+        title: 'Microsoft Fabric Retail Medallion Lakehouse & Profit-Leak Dashboard',
+        stack: 'Microsoft Fabric, OneLake, PySpark, Delta Lake, Direct Lake, DAX, RLS, PBIP',
+        description:
+          'End-to-end Bronze/Silver/Gold lakehouse (10,800 raw → 806 quarantined → 9,993 Gold rows), 14 DAX measures, RLS, and 2-page PBIR dashboard isolating -$135.4K in 30%+ discount losses',
+        linkLabel: 'View on GitHub',
+        linkUrl: 'https://github.com/syedjasim-analytics/retail-medallion-fabric',
+        visible: true,
+      },
       {
         id: 'global-sales-bi',
         title: 'US Superstore Executive Sales & Profit Leak Dashboard',
@@ -129,16 +139,6 @@ export function buildInitialCvDocument(): CvDocument {
         linkLabel: 'View Live Dashboard',
         linkUrl:
           'https://app.powerbi.com/view?r=eyJrIjoiNDM3YTkyMWYtZGUwNy00MmUzLTliNTktNjQ1MDJjZTM0MjhkIiwidCI6IjI2ODBkMWVjLTc3YTAtNDAzNS05MzFkLTM2NTQ4NGI3MmVlZSIsImMiOjl9',
-        visible: true,
-      },
-      {
-        id: 'llm-chatbot',
-        title: 'Multi-Model Customer Support Website Chatbot',
-        stack: 'OpenAI / Claude / Gemini APIs, Python, Web Widget',
-        description:
-          'Custom website customer support chatbot with direct multi-LLM API integration, structured prompt routing, context retention, and automated query resolution',
-        linkLabel: 'Launch Live Chatbot',
-        linkUrl: 'https://syedjasim-analytics.github.io/portfolio/?demo=chatbot',
         visible: true,
       },
       {

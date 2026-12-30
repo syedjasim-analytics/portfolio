@@ -4,10 +4,13 @@ import { buildInitialCvDocument } from '../data/jasimData';
 import { assessOnePageFit, buildPdfFilename } from './cvLogic';
 import { buildCvPdfDoc } from './pdfExport';
 
-test('CV document matches attached PDF content and verified links', () => {
+test('CV document matches updated Fabric/Azure profile and verified links', () => {
   const cv = buildInitialCvDocument();
   assert.equal(cv.fullName, 'MUHAMMAD JASIM ALI');
-  assert.equal(cv.roleTitle, 'ANALYTICS ENGINEER & BI DEVELOPER | AZURE & POWER BI');
+  assert.equal(
+    cv.roleTitle,
+    'ANALYTICS ENGINEER & BI DEVELOPER | FABRIC, AZURE & POWER BI'
+  );
   assert.equal(cv.contact.email, 'syedjasim76@gmail.com');
   assert.equal(cv.contact.portfolioUrl, 'https://syedjasim-analytics.github.io/portfolio/');
   assert.equal(cv.contact.linkedinUrl, 'https://www.linkedin.com/in/syed-jasim-ali/');
@@ -15,9 +18,19 @@ test('CV document matches attached PDF content and verified links', () => {
 
   assert.equal(cv.skills.length, 5);
   assert.equal(cv.projects.length, 6);
-  for (let i = 0; i < 4; i++) {
+  assert.equal(cv.projects[0].id, 'fabric-medallion-retail');
+  assert.equal(
+    cv.projects[0].linkUrl,
+    'https://github.com/syedjasim-analytics/retail-medallion-fabric'
+  );
+  assert.equal(
+    cv.projects.some((p) => p.id === 'llm-chatbot'),
+    false
+  );
+  for (let i = 1; i <= 4; i++) {
     assert.ok(cv.projects[i].linkUrl.startsWith('https://app.powerbi.com/view?r='));
   }
+  assert.equal(/\baws\b/i.test(JSON.stringify(cv)), false);
 
   assert.equal(
     cv.certifications[0].url,

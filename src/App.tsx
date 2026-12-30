@@ -360,7 +360,7 @@ export default function App() {
           </RevealOnScroll>
         </section>
 
-        {/* 2. 4 Power BI Projects with Filters & Case Study Popup */}
+        {/* 2. Fabric & Power BI Projects with Filters & Case Study Popup */}
         <section
           id="projects"
           className="scroll-mt-20 py-14 sm:py-16 border-b border-[#27272A]"
@@ -369,10 +369,10 @@ export default function App() {
             <div className="mb-8 space-y-5">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F4F5]">
-                  Power BI Projects
+                  Fabric &amp; Power BI Projects
                 </h2>
                 <p className="mt-2 text-[16px] text-[#A1A1AA]">
-                  Filter by domain, click any project to open the full case study, or load the live interactive report below.
+                  Filter by domain, open any project for the full case study, or explore live Power BI reports and GitHub repositories below.
                 </p>
               </div>
 
@@ -414,6 +414,8 @@ export default function App() {
                       liveUrl={project.liveUrl}
                       screenshotUrl={project.screenshotUrl}
                       screenshotAlt={project.screenshotAlt}
+                      repoSummary={project.repoSummary}
+                      repoHighlights={project.repoHighlights}
                     />
                   </div>
 

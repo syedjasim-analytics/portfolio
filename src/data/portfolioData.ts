@@ -1,9 +1,15 @@
 export type ProjectFilterCategory =
   | 'All'
+  | 'Data Engineering'
   | 'Sales'
   | 'Automotive'
   | 'Healthcare'
   | 'Environment';
+
+export interface ProjectHighlight {
+  label: string;
+  value: string;
+}
 
 export interface PortfolioProject {
   id: string;
@@ -18,6 +24,8 @@ export interface PortfolioProject {
   liveUrl: string;
   screenshotUrl?: string;
   screenshotAlt: string;
+  repoSummary?: string;
+  repoHighlights?: ProjectHighlight[];
 }
 
 export interface ExperienceItem {
@@ -81,7 +89,7 @@ export const PORTFOLIO_PROFILE = {
     'Open to Data Analyst and BI Developer roles, on-site or remote.',
   ],
   currentlyLearning:
-    'Currently learning: Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL) and AWS fundamentals.',
+    'Cloud stack: Microsoft Fabric (OneLake, Lakehouse, PySpark, Direct Lake) and Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL).',
   portraitUrl: './images/jasim-ali-dslr-studio-suit_b2e27848.png',
   email: 'syedjasim76@gmail.com',
   phone: '+92 331 2007824',
@@ -163,6 +171,7 @@ export const VERIFIED_KPI_COUNTERS: KpiCounterItem[] = [
 
 export const PROJECT_FILTERS: ProjectFilterCategory[] = [
   'All',
+  'Data Engineering',
   'Sales',
   'Automotive',
   'Healthcare',
@@ -170,6 +179,32 @@ export const PROJECT_FILTERS: ProjectFilterCategory[] = [
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'fabric-medallion-retail',
+    title: 'Microsoft Fabric Retail Medallion Lakehouse & Profit-Leak Dashboard',
+    subtitle: 'End-to-end Bronze / Silver / Gold lakehouse & Direct Lake BI',
+    category: 'Data Engineering',
+    stack: 'Microsoft Fabric, OneLake, PySpark, Delta Lake, Direct Lake, DAX, RLS, PBIP/PBIR',
+    businessProblem:
+      'Leadership needed governed, auditable retail analytics separating invalid source records from clean orders while tracing where heavy discounting erased profit across states and products.',
+    whatIBuilt:
+      'A live Microsoft Fabric workspace (retail-medallion-fabric) with lh_bronze, lh_silver, and lh_gold Delta lakehouses running 20/20 PySpark jobs, paired with Direct Lake semantic model sm_retail_gold and a 2-page dark-gold PBIR dashboard (21 visuals, 0 validate errors) deployed via Fabric REST API.',
+    dataModel:
+      'Star Schema in Delta Lake (fact_sales → dim_date, dim_customer, dim_product, dim_region) with 4 *:1 single-direction relationships, 14 DAX measures (11 Profit-Leak KPIs + 3 Time Intelligence), marked date table, and Region_East_Only RLS (East Sales $669,570.50, Profit $89,289.86, 552 loss orders).',
+    insight:
+      '10,800 raw rows → 806 quarantined (invalid/missing order date) → 1 deduplicated → 9,993 clean rows ($2.30M sales, $286.4K profit, 12.47% margin). Discounts at 30%+ (1,392 lines, $362.5K sales) lose -$135,364.00 (-37.34% margin, 1,347 loss lines) — wiping out 42.2% of full-price profit. Worst states: Texas -$25,729.36, Ohio -$16,959.32, Pennsylvania -$15,559.96; top loss product: Cubify CubeX 3D Printer Double Head Print (-$8,879.97).',
+    liveUrl: 'https://github.com/syedjasim-analytics/retail-medallion-fabric',
+    screenshotAlt:
+      'Microsoft Fabric Retail Medallion Lakehouse repository and verified execution summary',
+    repoSummary:
+      'Public GitHub repository with PySpark Medallion notebooks, live DAX verification docs, data dictionary, PBIP/PBIR report source, custom dark-gold theme, and generator script. (The live Fabric workspace report requires Microsoft authentication.)',
+    repoHighlights: [
+      { label: 'Medallion Pipeline (Bronze → Gold)', value: '10,800 raw → 806 quar. → 9,993 clean' },
+      { label: 'Headline Sales · Profit · Margin', value: '$2.30M · $286.4K · 12.47%' },
+      { label: '30%+ Discount Profit Leak', value: '-$135,364.00 (-37.34% margin)' },
+      { label: 'Direct Lake · PBIR Report', value: '14 DAX · RLS · 21 Visuals' },
+    ],
+  },
   {
     id: 'global-sales-bi',
     title: 'US Superstore Executive Sales & Profit Leak Dashboard',
@@ -253,9 +288,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Jan 2024 – Present',
     location: 'Remote',
     bullets: [
+      'Built an end-to-end Microsoft Fabric Medallion Lakehouse (Bronze/Silver/Gold Delta tables, 20/20 Spark jobs) processing 10,800 raw rows into 9,993 clean Star Schema records with 806 quarantined.',
+      'Modeled Direct Lake semantic layer (sm_retail_gold) with 14 DAX measures, RLS (Region_East_Only), and a 2-page PBIP/PBIR dashboard (21 visuals, 0 validate errors) isolating -$135,364.00 in 30%+ discount losses.',
       'Published 4 interactive Power BI reports across retail sales ($2.30M / $286K profit), automotive margins (Rs 188M+ sales, 23.86% margin), hospital ER operations, and geospatial AQI analysis.',
-      'Built Star Schema semantic models, custom DAX measures, and Git-backed .pbip report files for clean maintenance and review.',
-      'Prepared stakeholder-ready summaries and repeatable Power Query / Excel data cleaning workflows for recurring sales and operations reporting.',
     ],
   },
   {
@@ -289,15 +324,25 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
+    category: 'Cloud & Data Engineering',
+    items: [
+      'Microsoft Fabric (OneLake, Lakehouse, Data Pipelines)',
+      'Delta Lake & Medallion Architecture (Bronze/Silver/Gold)',
+      'PySpark & Fabric REST API Deployment',
+      'Direct Lake Semantic Models',
+      'Microsoft Azure (Data Factory, ADLS Gen2, Azure SQL)',
+    ],
+  },
+  {
     category: 'Power BI & Visualization',
     items: [
       'Power BI Desktop & Service',
-      'DAX',
+      'DAX & Time Intelligence',
       'Star Schema Modeling',
       'Power Query (M)',
       'Drill-through & Bookmarks',
       'Row-Level Security (RLS)',
-      'Git-backed .pbip Reports',
+      'Git-backed .pbip / .pbir Reports',
       'Tableau & Looker Studio',
     ],
   },

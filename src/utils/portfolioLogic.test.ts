@@ -62,15 +62,24 @@ test('pipeline steps and verified counters are accurate and complete', () => {
   );
 });
 
-test('filterProjectsByCategory filters All, Sales, Automotive, Healthcare, and Environment accurately', () => {
-  assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'All').length, 4);
+test('filterProjectsByCategory filters All, Data Engineering, Sales, Automotive, Healthcare, and Environment accurately', () => {
+  assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'All').length, 5);
+  assert.equal(
+    filterProjectsByCategory(PORTFOLIO_PROJECTS, 'Data Engineering')[0].id,
+    'fabric-medallion-retail'
+  );
   assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'Sales')[0].id, 'global-sales-bi');
   assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'Automotive')[0].id, 'honda-bi');
   assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'Healthcare')[0].id, 'hospital-er');
   assert.equal(filterProjectsByCategory(PORTFOLIO_PROJECTS, 'Environment')[0].id, 'aqi-dashboard');
 
+  assert.equal(/\baws\b/i.test(PORTFOLIO_PROFILE.currentlyLearning), false);
+
   for (const project of PORTFOLIO_PROJECTS) {
-    assert.ok(project.liveUrl.startsWith('https://app.powerbi.com/view?r='));
+    assert.ok(
+      project.liveUrl.startsWith('https://app.powerbi.com/view?r=') ||
+        project.liveUrl.startsWith('https://github.com/')
+    );
     assert.ok(project.businessProblem.trim().length > 20);
     assert.ok(project.dataModel.trim().length > 20);
     assert.ok(project.insight.trim().length > 20);

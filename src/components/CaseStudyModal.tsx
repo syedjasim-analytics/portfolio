@@ -46,6 +46,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
   if (!project) return null;
 
+  const isPowerBiEmbed = project.liveUrl.startsWith('https://app.powerbi.com/view?r=');
+
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     let nextIdx = idx;
     if (e.key === 'ArrowRight') {
@@ -107,6 +109,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         >
           {TABS.map((tab, idx) => {
             const isActive = activeTab === tab.id;
+            const label =
+              tab.id === 'live' && !isPowerBiEmbed ? 'Repository' : tab.label;
             return (
               <button
                 key={tab.id}
@@ -127,7 +131,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                     : 'border-transparent text-[#A1A1AA] hover:text-[#F4F4F5]'
                 }`}
               >
-                {tab.label}
+                {label}
               </button>
             );
           })}
@@ -204,6 +208,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 liveUrl={project.liveUrl}
                 screenshotUrl={project.screenshotUrl}
                 screenshotAlt={project.screenshotAlt}
+                repoSummary={project.repoSummary}
+                repoHighlights={project.repoHighlights}
               />
             </div>
           )}
@@ -218,7 +224,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#F2B134] hover:underline underline-offset-4 whitespace-nowrap"
             >
-              <span>Open in Power BI</span>
+              <span>{isPowerBiEmbed ? 'Open in Power BI' : 'View on GitHub'}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>

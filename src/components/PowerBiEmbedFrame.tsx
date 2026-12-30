@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { ArrowUpRight, Loader2, Maximize2, Minimize2, Play } from 'lucide-react';
+import { ArrowUpRight, Database, Loader2, Maximize2, Minimize2, Play } from 'lucide-react';
+import { ProjectHighlight } from '../data/portfolioData';
 
 interface PowerBiEmbedFrameProps {
   title: string;
@@ -7,6 +8,8 @@ interface PowerBiEmbedFrameProps {
   screenshotUrl?: string;
   screenshotAlt: string;
   autoLoad?: boolean;
+  repoSummary?: string;
+  repoHighlights?: ProjectHighlight[];
   onExpandRequest?: () => void;
 }
 
@@ -16,11 +19,15 @@ export const PowerBiEmbedFrame: React.FC<PowerBiEmbedFrameProps> = ({
   screenshotUrl,
   screenshotAlt,
   autoLoad = false,
+  repoSummary,
+  repoHighlights,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [loadedRequested, setLoadedRequested] = useState(autoLoad);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const isPowerBiEmbed = liveUrl.startsWith('https://app.powerbi.com/view?r=');
 
   const handleLoad = () => {
     setLoadedRequested(true);
@@ -43,6 +50,59 @@ export const PowerBiEmbedFrame: React.FC<PowerBiEmbedFrameProps> = ({
       // Fallback: leave external Power BI link visible
     }
   };
+
+  if (!isPowerBiEmbed) {
+    const repoSlug = liveUrl
+      .replace(/^https?:\/\/github\.com\//i, '')
+      .replace(/\/$/, '');
+
+    return (
+      <div className="w-full bg-[#141418] border border-[#27272A] rounded-lg overflow-hidden p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[14px] font-medium text-[#F2B134]">
+              <Database className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>GitHub Repository · Live Fabric Project</span>
+            </div>
+            <p className="text-[17px] font-semibold tracking-tight text-[#F4F4F5] font-mono break-all">
+              {repoSlug || title}
+            </p>
+            <p className="text-[15px] text-[#A1A1AA] leading-relaxed">
+              {repoSummary ??
+                'Explore the complete pipeline notebooks, semantic model schema, documentation, and PBIP/PBIR report source on GitHub.'}
+            </p>
+          </div>
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-medium bg-[#F2B134] text-[#111113] hover:bg-[#E0A127] rounded-md transition-colors whitespace-nowrap self-start shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B134]"
+          >
+            <span>View on GitHub</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        {repoHighlights && repoHighlights.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {repoHighlights.map((item) => (
+              <div
+                key={item.label}
+                className="bg-[#111113] border border-[#27272A] rounded-md px-4 py-3 space-y-1"
+              >
+                <p className="text-[12px] text-[#A1A1AA] uppercase tracking-wider">
+                  {item.label}
+                </p>
+                <p className="text-[15px] font-semibold text-[#F4F4F5] tabular-nums">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div
