@@ -84,6 +84,14 @@ test('filterProjectsByCategory filters All, Data Engineering, Sales, Automotive,
     assert.ok(project.dataModel.trim().length > 20);
     assert.ok(project.insight.trim().length > 20);
   }
+  const fabric = PORTFOLIO_PROJECTS.find((p) => p.id === 'fabric-medallion-retail');
+  assert.ok(fabric?.slides && fabric.slides.length === 7);
+  for (const slide of fabric.slides) {
+    const rel = slide.src.replace(/^\.\//, 'public/');
+    assert.equal(fs.existsSync(rel), true, `Missing slide asset: ${rel}`);
+  }
+  assert.ok(fabric.deckPdfUrl);
+  assert.equal(fs.existsSync(fabric.deckPdfUrl.replace(/^\.\//, 'public/')), true);
 });
 
 test('computeScrollProgress clamps cleanly between 0 and 1', () => {

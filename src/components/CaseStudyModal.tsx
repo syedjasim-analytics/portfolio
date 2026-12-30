@@ -110,7 +110,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           {TABS.map((tab, idx) => {
             const isActive = activeTab === tab.id;
             const label =
-              tab.id === 'live' && !isPowerBiEmbed ? 'Repository' : tab.label;
+              tab.id === 'live' && !isPowerBiEmbed
+                ? project.slides?.length
+                  ? 'Slides & Repo'
+                  : 'Repository'
+                : tab.label;
             return (
               <button
                 key={tab.id}
@@ -210,6 +214,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 screenshotAlt={project.screenshotAlt}
                 repoSummary={project.repoSummary}
                 repoHighlights={project.repoHighlights}
+                slides={project.slides}
+                deckPdfUrl={project.deckPdfUrl}
               />
             </div>
           )}

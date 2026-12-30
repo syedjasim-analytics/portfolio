@@ -416,6 +416,8 @@ export default function App() {
                       screenshotAlt={project.screenshotAlt}
                       repoSummary={project.repoSummary}
                       repoHighlights={project.repoHighlights}
+                      slides={project.slides}
+                      deckPdfUrl={project.deckPdfUrl}
                     />
                   </div>
 

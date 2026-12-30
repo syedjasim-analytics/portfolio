@@ -11,6 +11,12 @@ export interface ProjectHighlight {
   value: string;
 }
 
+export interface ProjectSlide {
+  src: string;
+  title: string;
+  caption: string;
+}
+
 export interface PortfolioProject {
   id: string;
   title: string;
@@ -26,6 +32,8 @@ export interface PortfolioProject {
   screenshotAlt: string;
   repoSummary?: string;
   repoHighlights?: ProjectHighlight[];
+  slides?: ProjectSlide[];
+  deckPdfUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -203,6 +211,44 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Headline Sales · Profit · Margin', value: '$2.30M · $286.4K · 12.47%' },
       { label: '30%+ Discount Profit Leak', value: '-$135,364.00 (-37.34% margin)' },
       { label: 'Direct Lake · PBIR Report', value: '14 DAX · RLS · 21 Visuals' },
+    ],
+    deckPdfUrl: './linkedin-pack/retail_medallion_linkedin_carousel.pdf',
+    slides: [
+      {
+        src: './linkedin-pack/01_slide_overview.png',
+        title: '01 · Executive Overview (Page 1)',
+        caption: 'Live dark-gold Fabric dashboard: $2.30M sales, $286.4K profit, 12.47% margin, and -$135.4K high-risk discount loss.',
+      },
+      {
+        src: './linkedin-pack/post2_parson_6pm_root_cause.png',
+        title: '02 · Root Cause & Action Plan (Page 2)',
+        caption: 'Worst states (Texas -$25.7K), Avg Discount vs Profit scatter, top loss-making products, and manager-approval guardrail.',
+      },
+      {
+        src: './linkedin-pack/02_slide_architecture.png',
+        title: '03 · Medallion Architecture',
+        caption: 'Three governed OneLake Delta lakehouses inside retail-medallion-fabric: lh_bronze → lh_silver → lh_gold → Direct Lake BI.',
+      },
+      {
+        src: './linkedin-pack/03_slide_spark_dq.png',
+        title: '04 · PySpark DQ & Quarantine',
+        caption: '20 of 20 Spark jobs succeeded live: 10,800 raw → 806 quarantined (invalid/missing order date) → 1 deduped → 9,993 clean.',
+      },
+      {
+        src: './linkedin-pack/04_slide_gold_table.png',
+        title: '05 · Gold Layer Profit Leak',
+        caption: 'Direct lh_gold.dbo.agg_discount_profit_leak preview reconciling every discount band against live DAX.',
+      },
+      {
+        src: './linkedin-pack/05_slide_star_schema.png',
+        title: '06 · Star Schema & Direct Lake',
+        caption: 'sm_retail_gold semantic model with 4 single-direction *:1 relationships, 14 DAX measures, RLS, and Direct Lake live mode.',
+      },
+      {
+        src: './linkedin-pack/06_slide_action_plan.png',
+        title: '07 · Takeaways & RLS Proof',
+        caption: 'Top loss states, 3/17 net-loss sub-categories, policy recommendation, and verified Region_East_Only RLS metrics.',
+      },
     ],
   },
   {

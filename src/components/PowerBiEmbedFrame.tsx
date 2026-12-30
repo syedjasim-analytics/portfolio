@@ -1,6 +1,16 @@
 import React, { useRef, useState } from 'react';
-import { ArrowUpRight, Database, Loader2, Maximize2, Minimize2, Play } from 'lucide-react';
-import { ProjectHighlight } from '../data/portfolioData';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Database,
+  Download,
+  Loader2,
+  Maximize2,
+  Minimize2,
+  Play,
+} from 'lucide-react';
+import { ProjectHighlight, ProjectSlide } from '../data/portfolioData';
 
 interface PowerBiEmbedFrameProps {
   title: string;
@@ -10,6 +20,8 @@ interface PowerBiEmbedFrameProps {
   autoLoad?: boolean;
   repoSummary?: string;
   repoHighlights?: ProjectHighlight[];
+  slides?: ProjectSlide[];
+  deckPdfUrl?: string;
   onExpandRequest?: () => void;
 }
 
@@ -21,11 +33,14 @@ export const PowerBiEmbedFrame: React.FC<PowerBiEmbedFrameProps> = ({
   autoLoad = false,
   repoSummary,
   repoHighlights,
+  slides,
+  deckPdfUrl,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [loadedRequested, setLoadedRequested] = useState(autoLoad);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   const isPowerBiEmbed = liveUrl.startsWith('https://app.powerbi.com/view?r=');
 
@@ -56,50 +71,188 @@ export const PowerBiEmbedFrame: React.FC<PowerBiEmbedFrameProps> = ({
       .replace(/^https?:\/\/github\.com\//i, '')
       .replace(/\/$/, '');
 
-    return (
-      <div className="w-full bg-[#141418] border border-[#27272A] rounded-lg overflow-hidden p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[14px] font-medium text-[#F2B134]">
-              <Database className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>GitHub Repository · Live Fabric Project</span>
-            </div>
-            <p className="text-[17px] font-semibold tracking-tight text-[#F4F4F5] font-mono break-all">
-              {repoSlug || title}
-            </p>
-            <p className="text-[15px] text-[#A1A1AA] leading-relaxed">
-              {repoSummary ??
-                'Explore the complete pipeline notebooks, semantic model schema, documentation, and PBIP/PBIR report source on GitHub.'}
-            </p>
-          </div>
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-medium bg-[#F2B134] text-[#111113] hover:bg-[#E0A127] rounded-md transition-colors whitespace-nowrap self-start shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B134]"
-          >
-            <span>View on GitHub</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
+    const hasSlides = slides && slides.length > 0;
+    const currentSlide = hasSlides ? slides[activeSlide] ?? slides[0] : null;
 
-        {repoHighlights && repoHighlights.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            {repoHighlights.map((item) => (
-              <div
-                key={item.label}
-                className="bg-[#111113] border border-[#27272A] rounded-md px-4 py-3 space-y-1"
+    const goPrev = () => {
+      if (!hasSlides) return;
+      setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    };
+
+    const goNext = () => {
+      if (!hasSlides) return;
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    };
+
+    const handleSlideKeyDown = (e: React.KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goNext();
+      }
+    };
+
+    return (
+      <div className="w-full bg-[#141418] border border-[#27272A] rounded-lg overflow-hidden">
+        {hasSlides && currentSlide && (
+          <div
+            tabIndex={0}
+            onKeyDown={handleSlideKeyDown}
+            aria-label={`${title} screenshot slides`}
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F2B134]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#1A1A1F] border-b border-[#27272A]">
+              <div className="flex items-center gap-2 text-[14px] text-[#A1A1AA] min-w-0">
+                <Database className="w-4 h-4 text-[#F2B134] shrink-0" aria-hidden="true" />
+                <span className="font-mono text-[#F4F4F5] truncate">{repoSlug || title}</span>
+                <span aria-hidden="true" className="opacity-50 hidden sm:inline">·</span>
+                <span className="tabular-nums text-[#F2B134] font-medium whitespace-nowrap">
+                  Slide {String(activeSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {deckPdfUrl && (
+                  <a
+                    href={deckPdfUrl}
+                    download="retail_medallion_linkedin_carousel.pdf"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium text-[#F4F4F5] bg-[#111113] border border-[#27272A] hover:border-[#F2B134] rounded-md transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>PDF Deck</span>
+                  </a>
+                )}
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-[13px] font-medium bg-[#F2B134] text-[#111113] hover:bg-[#E0A127] rounded-md transition-colors whitespace-nowrap"
+                >
+                  <span>View on GitHub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="relative bg-[#0B0B0E] px-12 sm:px-14 py-5 flex items-center justify-center">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className="absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 p-2 rounded-md bg-[#1A1A1F] border border-[#27272A] text-[#F4F4F5] hover:border-[#F2B134] hover:text-[#F2B134] transition-colors cursor-pointer"
               >
-                <p className="text-[12px] text-[#A1A1AA] uppercase tracking-wider">
-                  {item.label}
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <img
+                key={currentSlide.src}
+                src={currentSlide.src}
+                alt={currentSlide.title}
+                className="max-h-[520px] sm:max-h-[580px] w-auto max-w-full object-contain rounded-md border border-[#27272A]"
+              />
+
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next slide"
+                className="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 p-2 rounded-md bg-[#1A1A1F] border border-[#27272A] text-[#F4F4F5] hover:border-[#F2B134] hover:text-[#F2B134] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 bg-[#1A1A1F] border-t border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[14px] font-semibold text-[#F4F4F5]">
+                  {currentSlide.title}
                 </p>
-                <p className="text-[15px] font-semibold text-[#F4F4F5] tabular-nums">
-                  {item.value}
+                <p className="text-[13px] text-[#A1A1AA] mt-0.5">
+                  {currentSlide.caption}
                 </p>
               </div>
-            ))}
+              <div
+                role="tablist"
+                aria-label="Select slide"
+                className="flex items-center gap-1.5 shrink-0 flex-wrap"
+              >
+                {slides.map((slide, idx) => {
+                  const isActive = idx === activeSlide;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show ${slide.title}`}
+                      onClick={() => setActiveSlide(idx)}
+                      className={`px-2.5 py-1 text-[12px] font-mono rounded border transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#F2B134] text-[#111113] border-[#F2B134] font-semibold'
+                          : 'bg-[#111113] text-[#A1A1AA] border-[#27272A] hover:border-[#F2B134] hover:text-[#F4F4F5]'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
+
+        <div className="p-5 sm:p-6 space-y-5 border-t border-[#27272A]">
+          {!hasSlides && (
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-[14px] font-medium text-[#F2B134]">
+                  <Database className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>GitHub Repository · Live Fabric Project</span>
+                </div>
+                <p className="text-[17px] font-semibold tracking-tight text-[#F4F4F5] font-mono break-all">
+                  {repoSlug || title}
+                </p>
+                <p className="text-[15px] text-[#A1A1AA] leading-relaxed">
+                  {repoSummary ??
+                    'Explore the complete pipeline notebooks, semantic model schema, documentation, and PBIP/PBIR report source on GitHub.'}
+                </p>
+              </div>
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-medium bg-[#F2B134] text-[#111113] hover:bg-[#E0A127] rounded-md transition-colors whitespace-nowrap self-start shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B134]"
+              >
+                <span>View on GitHub</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+
+          {hasSlides && repoSummary && (
+            <p className="text-[14px] text-[#A1A1AA] leading-relaxed">
+              {repoSummary}
+            </p>
+          )}
+
+          {repoHighlights && repoHighlights.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {repoHighlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="bg-[#111113] border border-[#27272A] rounded-md px-4 py-3 space-y-1"
+                >
+                  <p className="text-[12px] text-[#A1A1AA] uppercase tracking-wider">
+                    {item.label}
+                  </p>
+                  <p className="text-[15px] font-semibold text-[#F4F4F5] tabular-nums">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
